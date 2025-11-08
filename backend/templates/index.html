@@ -1,0 +1,1584 @@
+<!-- templates/index.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-slider">
+    <div class="slider-container">
+        <!-- Görseller için -->
+        <div class="slides">
+            <a href="/product/powerway-bold-siyah-tasinabilir-ses-bombasi-kablosuz-bluetooth-hoparlor-speaker-yuksek-sesli-tws" class="slide active">
+                <img src="/static/images/slider/slide1.jpg" alt="Slider Image 1">
+            </a>
+            <a href="/teknik-servis" class="slide">
+                <img src="/static/images/slider/slide2.jpg" alt="Slider Image 2">
+            </a>
+            <a href="/product/powerway-beatbox-siyah-led-isikli-dayanikli-ses-bombasi-usb-sd-aux-fm-radyo-bluetooh-hoparlor" class="slide">
+                <img src="/static/images/slider/slide3.jpg" alt="Slider Image 3">
+            </a>
+        </div>
+
+        <!-- Slider Noktaları -->
+        <div class="slider-dots">
+            <button class="dot active"></button>
+            <button class="dot"></button>
+            <button class="dot"></button>
+        </div>
+
+        <!-- Slider Okları -->
+        <button class="slider-nav prev">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="slider-nav next">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+</section>
+
+<!-- Öne Çıkan Ürünler -->
+<section class="product-slider-section">
+    <div class="container">
+        
+        <div class="section-header">
+            <h2 class="section-title">Öne Çıkan Ürünler</h2>
+            <a href="{{ url_for('admin.products') }}" class="view-all">Tümünü Gör</a>
+        </div>
+        
+        <div class="product-slider">
+            <button class="slider-nav prev" onclick="moveSlider('featured', -1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="slider-container" id="featured-slider">
+                <div class="slider-track">
+                    {% for product in featured_products %}
+                    <div class="product-card">
+                        <a href="{{ url_for('product_detail', slug=product.slug) }}" class="product-link">
+                            <div class="product-image">
+                                {% if product.images and product.images[0] %}
+                                    <img src="{{ url_for('static', filename='images/products/' + product.images[0].image_path) }}"
+                                         alt="{{ product.name }}"
+                                         loading="lazy">
+                                {% else %}
+                                    <div class="no-image">
+                                        <i class="fas fa-image"></i>
+                                    </div>
+                                {% endif %}
+                                
+                                {% if product.stock == 0 %}
+                                <div class="stock-badge out">Stokta Yok</div>
+                                {% elif product.stock <= 5 %}
+                                <div class="stock-badge limited">Sınırlı Stok</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="product-info">
+                                {% if product.brand %}
+                                <div class="brand">{{ product.brand.name }}</div>
+                                {% endif %}
+                                
+                                <div class="product-title">{{ product.name }}</div>
+                                
+                                <div class="price-container">
+                                    {% if product.old_price and product.old_price > product.price %}
+                                    <div class="old-price">{{ "%.2f"|format(product.old_price) }} TL</div>
+                                    <div class="discount">-%{{ ((product.old_price - product.price) / product.old_price * 100)|round|int }}</div>
+                                    {% endif %}
+                                    <div class="current-price">{{ "%.2f"|format(product.price) }} TL</div>
+                                </div>
+
+                                {% if product.stock > 0 %}
+                                <button class="add-to-cart-btn" data-product-id="{{ product.id }}">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Sepete Ekle
+                                </button>
+                                {% else %}
+                                <button class="add-to-cart-btn disabled" disabled>
+                                    <i class="fas fa-times"></i>
+                                    Stokta Yok
+                                </button>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <button class="slider-nav next" onclick="moveSlider('featured', 1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <div class="slider-dots" id="featured-dots">
+                <!-- Dots will be added by JavaScript -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Ürün Kategorileri Bölümü -->
+<section class="categories-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">ÜRÜN KATEGORİLERİ</h2>
+            <p class="section-subtitle">En kaliteli teknoloji ürünleri uygun fiyatlarla</p>
+        </div>
+
+        <div class="categories-grid">
+            <!-- Teknik Servis -->
+            <a href="/category/TEKNİK%20SERVİS" class="category-card">
+                <div class="category-image">
+                    <img src="/static/images/categories/teknik.png" alt="Teknik Servis">
+                </div>
+                <div class="category-content">
+                    <div class="category-icon">
+                        <i class="fas fa-battery-full"></i>
+                    </div>
+                    <h3>TEKNİK SERVİS</h3>
+                    <p>Kaliteli güvenilir hızlı ve garantili teknik servis!</p>
+                    <span class="explore-link">
+                        Keşfet
+                        <i class="fas fa-arrow-right"></i>
+                    </span>
+                </div>
+            </a>
+            <!-- Kılıflar -->
+            <a href="/category/KAPAK%20&%20KILIF" class="category-card">
+                <div class="category-image">
+                    <img src="/static/images/categories/kılıf.jpg" alt="Kılıflar">
+                </div>
+                <div class="category-content">
+                    <div class="category-icon">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <h3>KILIFLAR</h3>
+                    <p>Premium kalitede koruyucu kılıflar</p>
+                    <span class="explore-link">
+                        Keşfet
+                        <i class="fas fa-arrow-right"></i>
+                    </span>
+                </div>
+            </a>
+
+
+            <!-- Adaptörler -->
+            <a href="/category/ŞARJ%20CİHAZLARI" class="category-card">
+                <div class="category-image">
+                    <img src="/static/images/categories/sarj.jpg" alt="Adaptörler">
+                </div>
+                <div class="category-content">
+                    <div class="category-icon">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3>ADAPTÖRLER</h3>
+                    <p>65W'a kadar hızlı şarj destekli GaN teknolojili adaptörler</p>
+                    <span class="explore-link">
+                        Keşfet
+                        <i class="fas fa-arrow-right"></i>
+                    </span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Yeni Ürünler -->
+<section class="product-slider-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Yeni Ürünler</h2>
+            <a href="{{ url_for('admin.products') }}" class="view-all">Tümünü Gör</a>
+        </div>
+        
+        <div class="product-slider">
+            <button class="slider-nav prev" onclick="moveSlider('new', -1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="slider-container" id="new-slider">
+                <div class="slider-track">
+                    {% for product in new_products %}
+                    <div class="product-card">
+                        <a href="{{ url_for('product_detail', slug=product.slug) }}" class="product-link">
+                            <div class="product-image">
+                                {% if product.images and product.images[0] %}
+                                    <img src="{{ url_for('static', filename='images/products/' + product.images[0].image_path) }}"
+                                         alt="{{ product.name }}"
+                                         loading="lazy">
+                                {% else %}
+                                    <div class="no-image">
+                                        <i class="fas fa-image"></i>
+                                    </div>
+                                {% endif %}
+                                
+                                {% if product.stock == 0 %}
+                                <div class="stock-badge out">Stokta Yok</div>
+                                {% elif product.stock <= 5 %}
+                                <div class="stock-badge limited">Sınırlı Stok</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="product-info">
+                                {% if product.brand %}
+                                <div class="brand">{{ product.brand.name }}</div>
+                                {% endif %}
+                                
+                                <div class="product-title">{{ product.name }}</div>
+                                
+                                <div class="price-container">
+                                    {% if product.old_price and product.old_price > product.price %}
+                                    <div class="old-price">{{ "%.2f"|format(product.old_price) }} TL</div>
+                                    <div class="discount">-%{{ ((product.old_price - product.price) / product.old_price * 100)|round|int }}</div>
+                                    {% endif %}
+                                    <div class="current-price">{{ "%.2f"|format(product.price) }} TL</div>
+                                </div>
+
+                                {% if product.stock > 0 %}
+                                <button class="add-to-cart-btn" data-product-id="{{ product.id }}">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Sepete Ekle
+                                </button>
+                                {% else %}
+                                <button class="add-to-cart-btn disabled" disabled>
+                                    <i class="fas fa-times"></i>
+                                    Stokta Yok
+                                </button>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <button class="slider-nav next" onclick="moveSlider('new', 1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <div class="slider-dots" id="new-dots">
+                <!-- Dots will be added by JavaScript -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Ürün Kategorileri Bölümü -->
+<section class="categories-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">ÜRÜN KATEGORİLERİ</h2>
+            <p class="section-subtitle">En kaliteli teknoloji ürünleri uygun fiyatlarla</p>
+        </div>
+
+        <div class="categories-grid">
+            <!-- Güç Bankaları -->
+            <a href="/category/POWERBANK" class="category-card">
+                <div class="category-image">
+                    <img src="/static/images/categories/powerbank.jpg" alt="Güç Bankaları">
+                </div>
+                <div class="category-content">
+                    <div class="category-icon">
+                        <i class="fas fa-battery-full"></i>
+                    </div>
+                    <h3>GÜÇ BANKALARI</h3>
+                    <p>10.000mAh'den 50.000mAh'e kadar geniş kapasite seçenekleri</p>
+                    <span class="explore-link">
+                        Keşfet
+                        <i class="fas fa-arrow-right"></i>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Kulaklıklar -->
+            <a href="/category/KULAKLIKLAR" class="category-card">
+                <div class="category-image">
+                    <img src="/static/images/categories/kulaklık.jpg" alt="Kulaklıklar">
+                </div>
+                <div class="category-content">
+                    <div class="category-icon">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <h3>KULAKLIKLAR</h3>
+                    <p>Premium ses kalitesi ve üstün gürültü önleme teknolojisi</p>
+                    <span class="explore-link">
+                        Keşfet
+                        <i class="fas fa-arrow-right"></i>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Radyolar -->
+            <a href="/category/NOSTALJİ%20RADYO" class="category-card">
+                <div class="category-image">
+                    <img src="/static/images/categories/radyo.png" alt="Radyolar">
+                </div>
+                <div class="category-content">
+                    <div class="category-icon">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3>RADYOLAR</h3>
+                    <p>Birbirinden güzel nostaljik radyolar</p>
+                    <span class="explore-link">
+                        Keşfet
+                        <i class="fas fa-arrow-right"></i>
+                    </span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Slider state ve değişkenleri
+const sliderState = {
+    featured: { currentSlide: 0 },
+    new: { currentSlide: 0 }
+};
+
+let isTransitioning = false;
+
+// Slider'ları başlat
+function initSliders() {
+    initSlider('featured');
+    initSlider('new');
+    setupAutoSlide();
+}
+
+function initSlider(type) {
+    const container = document.getElementById(`${type}-slider`);
+    const track = container.querySelector('.slider-track');
+    const cards = track.querySelectorAll('.product-card');
+    const dotsContainer = document.getElementById(`${type}-dots`);
+    
+    // Kaç ürün gösterileceğini hesapla
+    const itemsPerSlide = getItemsPerSlide();
+    const totalSlides = Math.ceil(cards.length / itemsPerSlide);
+    
+    // Dot'ları oluştur
+    dotsContainer.innerHTML = '';
+    for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.className = `dot ${i === 0 ? 'active' : ''}`;
+        dot.onclick = () => goToSlide(type, i);
+        dotsContainer.appendChild(dot);
+    }
+    
+    // İlk slide'ı göster
+    updateSlider(type);
+}
+
+function getItemsPerSlide() {
+    if (window.innerWidth >= 1200) return 4;
+    if (window.innerWidth >= 768) return 3;
+    return 2;
+}
+
+function moveSlider(type, direction) {
+    if (isTransitioning) return;
+    
+    const container = document.getElementById(`${type}-slider`);
+    const track = container.querySelector('.slider-track');
+    const cards = track.querySelectorAll('.product-card');
+    const itemsPerSlide = getItemsPerSlide();
+    const totalSlides = Math.ceil(cards.length / itemsPerSlide);
+    
+    isTransitioning = true;
+    sliderState[type].currentSlide = (sliderState[type].currentSlide + direction + totalSlides) % totalSlides;
+    
+    updateSlider(type);
+    
+    setTimeout(() => {
+        isTransitioning = false;
+    }, 500);
+}
+
+function goToSlide(type, slideIndex) {
+    if (isTransitioning) return;
+    
+    isTransitioning = true;
+    sliderState[type].currentSlide = slideIndex;
+    
+    updateSlider(type);
+    
+    setTimeout(() => {
+        isTransitioning = false;
+    }, 500);
+}
+
+function updateSlider(type) {
+    const container = document.getElementById(`${type}-slider`);
+    const track = container.querySelector('.slider-track');
+    const dots = document.querySelectorAll(`#${type}-dots .dot`);
+    const itemsPerSlide = getItemsPerSlide();
+    
+    // Track'i kaydır
+    const translateX = -(sliderState[type].currentSlide * (100 / itemsPerSlide));
+    track.style.transform = `translateX(${translateX}%)`;
+    
+    // Aktif dot'u güncelle
+    dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === sliderState[type].currentSlide);
+    });
+}
+
+function setupAutoSlide() {
+    setInterval(() => {
+        if (!isTransitioning) {
+            moveSlider('featured', 1);
+            moveSlider('new', 1);
+        }
+    }, 5000);
+}
+
+// Sayfa yüklendiğinde slider'ları başlat
+document.addEventListener('DOMContentLoaded', initSliders);
+
+// Pencere boyutu değiştiğinde slider'ları güncelle
+window.addEventListener('resize', () => {
+    initSlider('featured');
+    initSlider('new');
+});
+
+// Lazy loading için Intersection Observer
+document.addEventListener('DOMContentLoaded', function() {
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    const prevBtn = document.querySelector('.slider-arrow.prev');
+    const nextBtn = document.querySelector('.slider-arrow.next');
+    let currentSlide = 0;
+    let autoSlideInterval;
+
+    function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
+        slides[index].classList.add('active');
+        dots[index].classList.add('active');
+        currentSlide = index;
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        showSlide(currentSlide);
+    }
+
+    // Event Listeners
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => showSlide(index));
+    });
+
+    // Otomatik geçiş
+    function startAutoSlide() {
+        autoSlideInterval = setInterval(nextSlide, 5000);
+    }
+
+    function stopAutoSlide() {
+        clearInterval(autoSlideInterval);
+    }
+
+    // Touch olayları
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    document.querySelector('.slider-container').addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        stopAutoSlide();
+    });
+
+    document.querySelector('.slider-container').addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+        startAutoSlide();
+    });
+
+    function handleSwipe() {
+        const swipeThreshold = 50;
+        if (touchEndX - touchStartX > swipeThreshold) {
+            prevSlide();
+        } else if (touchStartX - touchEndX > swipeThreshold) {
+            nextSlide();
+        }
+    }
+
+    // Başlangıç
+    startAutoSlide();
+
+    // Mouse over/out olayları
+    document.querySelector('.slider-container').addEventListener('mouseover', stopAutoSlide);
+    document.querySelector('.slider-container').addEventListener('mouseout', startAutoSlide);
+});
+document.addEventListener('DOMContentLoaded', function() {
+    const slides = document.querySelectorAll('.hero-slider .slide');
+    const dots = document.querySelectorAll('.hero-slider .dot');
+    const prevBtn = document.querySelector('.hero-slider .prev');
+    const nextBtn = document.querySelector('.hero-slider .next');
+    let currentSlide = 0;
+    let isTransitioning = false;
+
+    function showSlide(index) {
+        if (isTransitioning) return;
+        
+        isTransitioning = true;
+        slides.forEach(slide => slide.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
+        
+        slides[index].classList.add('active');
+        dots[index].classList.add('active');
+        currentSlide = index;
+        
+        setTimeout(() => {
+            isTransitioning = false;
+        }, 500);
+    }
+
+    function nextSlide() {
+        showSlide((currentSlide + 1) % slides.length);
+    }
+
+    function prevSlide() {
+        showSlide((currentSlide - 1 + slides.length) % slides.length);
+    }
+
+    // Event Listeners
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => showSlide(index));
+    });
+
+    // Otomatik geçiş
+    setInterval(nextSlide, 5000);
+});
+document.addEventListener('DOMContentLoaded', function() {
+    // Kategorilere hover efekti için
+    const categories = document.querySelectorAll('.category-card');
+    
+    categories.forEach(category => {
+        category.addEventListener('mouseenter', function() {
+            this.querySelector('.category-icon').style.animation = 'none';
+        });
+        
+        category.addEventListener('mouseleave', function() {
+            this.querySelector('.category-icon').style.animation = 'float 3s ease-in-out infinite';
+        });
+    });
+});
+</script>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+a {
+        text-decoration: none; /* Alt çizgiyi kaldırır */
+}
+/* Hero Slider Styles */
+.hero-slider {
+    position: relative;
+    width: 90%;
+    max-width: 1400px;
+    height: 600px;
+    overflow: hidden;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    background: #f0f0f0;
+}
+
+.hero-slider .slider-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-slider .slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-slider .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f0f0f0;
+}
+
+.hero-slider .slide.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+.hero-slider .slide img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-slider .slider-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.hero-slider .slider-nav:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.hero-slider .slider-nav.prev {
+    left: 20px;
+}
+
+.hero-slider .slider-nav.next {
+    right: 20px;
+}
+
+.hero-slider .slider-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+}
+
+.hero-slider .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hero-slider .dot.active {
+    background: white;
+    transform: scale(1.2);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .hero-slider {
+        width: 95%;
+        height: 500px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-slider {
+        width: 100%;
+        height: 400px;
+        margin: 10px auto;
+        border-radius: 0;
+    }
+
+    .hero-slider .slider-nav {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-slider {
+        height: 300px;
+    }
+}
+
+/* Featured & New Products Sections */
+.featured-products,
+.new-products {
+    padding: 40px 0; /* 60px'ten 40px'e düşürüldü */
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px; /* 40px'ten 25px'e düşürüldü */
+}
+
+.section-header::after {
+    content: none; /* Alt çizgi kaldırıldı */
+}
+
+.section-header h2 {
+    font-size: 1.8rem; /* 2.2rem'den 1.8rem'e düşürüldü */
+    font-weight: 700;
+    color: #1a237e;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* 250px'ten 220px'e düşürüldü */
+    gap: 20px; /* 25px'ten 20px'e düşürüldü */
+    margin-bottom: 30px; /* 40px'ten 30px'e düşürüldü */
+}
+
+.product-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+    height: 100%;
+    display: flex;
+    padding: 0; /* Padding kaldırıldı */
+    margin: 0; /* Margin kaldırıldı */
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+}
+
+.product-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    padding: 0; /* Padding kaldırıldı */
+    margin: 0; /* Margin kaldırıldı */
+}
+
+.product-image {
+    position: relative;
+    aspect-ratio: 1;
+    background: #f8f9fa;
+    overflow: hidden;
+    padding: 0; /* Padding kaldırıldı */
+    margin: 0; /* Margin kaldırıldı */
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+    padding: 0; /* Padding kaldırıldı */
+    margin: 0; /* Margin kaldırıldı */
+    display: block; /* Block element olarak ayarlandı */
+}
+
+.product-info {
+    padding: 12px 15px; /* 20px'ten düşürüldü */
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 8px; /* Elementler arası boşluk için gap eklendi */
+}
+
+.brand {
+    color: #1a237e; /* Renk değiştirildi */
+    font-size: 0.9rem;
+    font-weight: 600; /* Kalınlaştırıldı */
+    text-align: center; /* Ortalandı */
+    margin-bottom: 0; /* Margin kaldırıldı */
+    text-transform: uppercase; /* Büyük harfe çevrildi */
+    letter-spacing: 0.5px;
+}
+
+.product-title {
+    font-size: 0.95rem; /* Biraz küçültüldü */
+    color: #333;
+    line-height: 1.3;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    height: 2.6em; /* 2.8em'den düşürüldü */
+    margin: 0; /* Margin'ler kaldırıldı */
+}
+
+.price-container {
+    margin: 5px 0; /* Margin azaltıldı */
+    padding: 0; /* Padding kaldırıldı */
+}
+
+.current-price {
+    font-size: 1.3rem; /* 1.4rem'den düşürüldü */
+    font-weight: 700; /* 600'den 700'e çıkarıldı */
+    color: #1a237e;
+}
+
+.old-price {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 0.85rem; /* Küçültüldü */
+    margin-right: 5px;
+}
+
+.discount {
+    display: inline-block;
+    background: #dc3545;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.75rem; /* Küçültüldü */
+    margin-left: 5px;
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    padding: 10px; /* 12px'ten düşürüldü */
+    margin-top: 8px; /* 15px'ten düşürüldü */
+    border: none;
+    border-radius: 6px;
+    background: #1a237e;
+    color: white;
+    font-size: 0.85rem; /* Küçültüldü */
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.stock-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: white;
+}
+
+/* Responsive düzenlemeler */
+@media (max-width: 1200px) {
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-header h2 {
+        font-size: 1.4rem;
+    }
+    
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+    }
+
+    .product-info {
+        padding: 10px;
+    }
+
+    .current-price {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .product-info {
+        padding: 8px;
+    }
+
+    .product-title {
+        font-size: 0.85rem;
+    }
+
+    .add-to-cart-btn {
+        padding: 8px;
+        font-size: 0.8rem;
+    }
+}
+/* Product Slider Styles */
+.product-slider-section {
+    margin: 40px 0;
+    position: relative;
+}
+
+.product-slider {
+    position: relative;
+    padding: 0 60px; /* Kenarlardan uzaklığı artırdık */
+    margin-bottom: 40px; /* Alt kısımda nokta göstergeler için boşluk */
+}
+
+.slider-container {
+    width: 100%;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+.slider-track {
+    display: flex;
+    transition: transform 0.5s ease;
+    margin: 0 10px;
+}
+
+.product-card {
+    flex: 0 0 calc(25% - 20px);
+    margin: 0 10px;
+}
+
+.slider-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    margin: 0 -10px; /* Butonları dışarı doğru kaydırdık */
+    background: #1a237e;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.slider-nav:hover {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.slider-nav.prev {
+    left: 10px; /* Butonu daha da dışarı aldık */
+}
+
+.slider-nav.next {
+    right: 10px; /* Butonu daha da dışarı aldık */
+}
+
+.slider-nav:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: translateY(-50%) scale(1);
+}
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%); /* Merkeze almak için */
+    z-index: 1;
+    width: auto; /* Genişliği içeriğe göre ayarla */
+    white-space: nowrap; /* Noktaların yan yana durmasını sağla */
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ddd;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    background: #1a237e;
+    transform: scale(1.2);
+}
+
+@media (max-width: 1200px) {
+    .product-card {
+        flex: 0 0 calc(33.333% - 20px);
+    }
+}
+
+@media (max-width: 768px) {
+    .product-card {
+        flex: 0 0 calc(50% - 20px);
+    }
+    
+    .slider-nav {
+        width: 35px;
+        height: 35px;
+        margin: 0 -5px; /* Mobilde butonları biraz daha içeri al */
+    }
+    
+    .product-slider {
+        padding: 0 45px; /* Mobilde kenar boşluklarını azalt */
+    }
+
+    .slider-nav.prev {
+        left: 5px;
+    }
+
+    .slider-nav.next {
+        right: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-card {
+        flex: 0 0 calc(100% - 20px);
+    }
+    
+    .slider-nav {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .product-slider {
+        padding: 0 30px;
+    }
+}
+/* Product Slider temel stilleri */
+.product-slider-section {
+    margin: 40px 0;
+    position: relative;
+}
+
+.product-slider {
+    position: relative;
+    padding: 0 60px;
+    margin-bottom: 40px;
+}
+
+.slider-container {
+    overflow: hidden;
+    margin: 0 ;
+}
+
+.slider-track {
+    display: flex;
+    transition: transform 0.5s ease;
+    margin: 0 10px;
+}
+
+.product-card {
+    flex: 0 0 calc(25% - 20px);
+    margin: 0 10px;
+}
+
+/* Product Slider Responsive */
+@media (max-width: 1200px) {
+    .product-card {
+        flex: 0 0 calc(33.333% - 20px);
+    }
+}
+
+@media (max-width: 768px) {
+    .product-card {
+        flex: 0 0 calc(50% - 20px);
+    }
+    
+    .slider-nav {
+        width: 35px;
+        height: 35px;
+        margin: 0 -5px;
+    }
+    
+    .product-slider {
+        padding: 0 45px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-card {
+        flex: 0 0 calc(50% - 10px); /* 2 ürün yan yana */
+        margin: 0 5px; /* Kenar boşluklarını azalttık */
+    }
+    
+    .slider-nav {
+        width: 25px;
+        height: 25px;
+    }
+    
+    .product-slider {
+        padding: 0 25px;
+    }
+
+    /* Ürün kartı içindeki elementleri küçült */
+    .product-title {
+        font-size: 0.85rem;
+        -webkit-line-clamp: 2;
+        height: 2.4em;
+    }
+
+    .brand {
+        font-size: 0.75rem;
+    }
+
+    .current-price {
+        font-size: 1rem;
+    }
+
+    .old-price {
+        font-size: 0.75rem;
+    }
+
+    .discount {
+        font-size: 0.7rem;
+        padding: 2px 4px;
+    }
+
+    .add-to-cart-btn {
+        padding: 6px 8px;
+        font-size: 0.75rem;
+    }
+
+    .add-to-cart-btn i {
+        font-size: 0.85rem;
+    }
+}
+/* Hero Slider temel stilleri */
+.hero-slider {
+    position: relative;
+    width: 90%;
+    max-width: 1400px;
+    height: 600px;
+    overflow: hidden;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    background: #f0f0f0;
+}
+
+.hero-slider .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* cover yerine contain kullanıyoruz */
+    background: #f0f0f0; /* Görsel küçük kalırsa arka plan rengi */
+}
+
+/* Hero Slider Responsive */
+@media (max-width: 768px) {
+    .hero-slider {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16/9; /* Mobilde 16:9 oranını koruyalım */
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .hero-slider .slider-nav {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+
+    .hero-slider .slider-dots {
+        bottom: 10px;
+    }
+
+    .hero-slider .dot {
+        width: 8px;
+        height: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-slider {
+        aspect-ratio: 4/3; /* Daha küçük ekranlarda 4:3 oranı */
+    }
+}
+.hero-slider {
+    position: relative;
+    width: 90%;
+    max-width: 1400px;
+    height: 600px;
+    overflow: hidden;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    background: #f0f0f0;
+}
+
+@media (max-width: 768px) {
+    .hero-slider {
+        width: 100vw; /* viewport width kullan */
+        height: auto;
+        aspect-ratio: 16/9;
+        margin: 0;
+        border-radius: 0;
+        /* Sağ boşluğu engellemek için */
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: 100vw;
+    }
+
+    /* Diğer stiller aynı kalacak */
+    .hero-slider .slider-nav {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+
+    .hero-slider .slider-dots {
+        bottom: 10px;
+    }
+
+    .hero-slider .dot {
+        width: 8px;
+        height: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-slider {
+        aspect-ratio: 4/3;
+    }
+}
+
+/* Sağ boşluğu engellemek için container'ı da düzenleyelim */
+.slider-container {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.hero-slider .slide {
+    width: 100vw;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.hero-slider .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #f0f0f0;
+}
+.categories-section {
+    padding: 80px 0;
+    background: #f8f9fa;
+    position: relative;
+    overflow: hidden;
+}
+
+.categories-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(26, 35, 126, 0.2), transparent);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: #1a237e;
+    font-weight: 800;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: #1a237e;
+    border-radius: 2px;
+}
+
+.section-subtitle {
+    color: #666;
+    font-size: 1.1rem;
+    margin-top: 25px;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    padding: 20px;
+}
+
+.category-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    position: relative;
+}
+
+.category-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.category-image {
+    position: relative;
+    padding-top: 60%;
+    overflow: hidden;
+    background: linear-gradient(45deg, #f6f7f9, #ffffff);
+}
+
+.category-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.category-card:hover .category-image img {
+    transform: scale(1.1);
+}
+
+.category-content {
+    padding: 30px;
+    position: relative;
+    background: white;
+}
+
+.category-icon {
+    position: absolute;
+    top: -30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: #1a237e;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    box-shadow: 0 5px 15px rgba(26, 35, 126, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-icon {
+    transform: rotateY(180deg);
+}
+
+.category-content h3 {
+    color: #1a237e;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.category-content p {
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.explore-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #1a237e;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.explore-link i {
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover .explore-link i {
+    transform: translateX(5px);
+}
+
+/* Responsive Tasarım */
+@media (max-width: 1200px) {
+    .section-title {
+        font-size: 2.2rem;
+    }
+    
+    .categories-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .categories-section {
+        padding: 60px 0;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .section-subtitle {
+        font-size: 1rem;
+    }
+    
+    .categories-grid {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+    
+    .category-content {
+        padding: 25px;
+    }
+    
+    .category-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+        top: -25px;
+    }
+}
+
+/* Animasyonlar */
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.category-icon {
+    animation: float 3s ease-in-out infinite;
+}
+/* Tüm bölüm başlıkları için genel stil */
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: #1a237e;
+    font-weight: 800;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: #1a237e;
+    border-radius: 2px;
+}
+
+.section-subtitle {
+    color: #666;
+    font-size: 1.1rem;
+    margin-top: 25px;
+    opacity: 0.9;
+}
+
+/* "Şimdi Satışta" başlığı için özel stil */
+#now-selling .section-title::after {
+    background: linear-gradient(to right, #1a237e, #3949ab);
+}
+
+/* Öne Çıkan Ürünler başlığı için özel stil */
+.featured-products .section-title::after {
+    background: linear-gradient(to right, #1a237e, #283593);
+}
+
+/* Yeni Ürünler başlığı için özel stil */
+.new-products .section-title::after {
+    background: linear-gradient(to right, #1a237e, #1e88e5);
+}
+
+/* Responsive tasarım */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .section-subtitle {
+        font-size: 1rem;
+    }
+
+    .section-title::after {
+        width: 60px;
+        height: 3px;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .section-header {
+        margin-bottom: 40px;
+    }
+}
+</style>
+{% endblock %}
